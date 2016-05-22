@@ -43,9 +43,9 @@ External packages installed in the image are as follows:
 
 ## Writing the installer to the SD card
 ### Obtaining installer files on Windows and Mac
-Installer archive is around **17MB** and contains all firmware files and the installer.
+Installer archive is around **120MB** in bzip format 
 
-Go to [our latest release page](https://github.com/debian-pi/raspbian-ua-netinst/releases/latest) and download the .zip file.
+Go to [our latest release page](https://github.com/daytonpid/FireHawk/releases/latest) and download the .bz2 file.
 
 Format your SD card as **FAT32** (MS-DOS on _Mac OS X_) and extract the installer files in.
 
@@ -53,30 +53,25 @@ _**Note:** If you get an error saying it can't mount /dev/mmcblk0p1 on /boot the
 
 Try formatting the SD card with this tool: https://www.sdcard.org/downloads/formatter_4/
 
-### Alternative method for Mac, writing image to SD card
-Prebuilt image is around **17MB** bzip2 compressed and **64MB** uncompressed. It contains the same files as the .zip but is more convenient for Mac users.
-
-Go to [our latest release page](https://github.com/debian-pi/raspbian-ua-netinst/releases/latest) and download the .img.bz2 file.
-
-Extract the .img file from the archive with `bunzip2 raspbian-ua-netinst-<latest-version-number>.img.bz2`.  
+Extract the .img file from the archive with `bunzip2 firehawk-<latest-version-number>.img.bz2`.  
 Find the _/dev/diskX_ device you want to write to using `diskutil list`. It will probably be 1 or 2.  
 
 To flash your SD card on Mac:
 
     diskutil unmountDisk /dev/diskX
-    sudo dd bs=1m if=/path/to/firehawk-ua-netinst-<latest-version-date>.img of=/dev/rdiskX
+    sudo dd bs=1m if=/path/to/firehawk-<latest-version-number>.img of=/dev/rdiskX
     diskutil eject /dev/diskX
 
 _**Note:** the **r** in the of=/dev/rdiskX part on the dd line which should speed up writing the image considerably._
 
 ### SD card image for Linux
-Prebuilt image is around **11MB** xz compressed and **64MB** uncompressed. It contains the same files as the .zip but is more convenient for Linux users.
+Prebuilt image is around **117MB** xz compressed and **350MB** uncompressed. It contains the same files as the .zip but is more convenient for Linux users.
 
-Go to [our latest release page](https://github.com/debian-pi/raspbian-ua-netinst/releases/latest) and download the .img.xz file.
+Go to [our latest release page](https://github.com/daytonpid/FireHawk/releases/latest) and download the .img.xz file.
 
 To flash your SD card on Linux:
 
-    xzcat /path/to/firehawk-ua-netinst-<latest-version-date>.img.xz > /dev/sdX
+    xzcat /path/to/firehawk-ua-netinst-<latest-version-number>.img.xz > /dev/sdX
 
 Replace _/dev/sdX_ with the real path to your SD card.
 
