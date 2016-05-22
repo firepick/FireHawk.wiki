@@ -29,6 +29,7 @@ External packages installed in the image are as follows:
  - include fake-hwclock to save time on shutdown and bootup
  - Option to install root to USB drive instead of a SD Card
  - RPi Zero support
+ - A heartbeat
 
 ## Requirements
  - A Raspberry Pi Model 2B or 3
@@ -42,46 +43,81 @@ External packages installed in the image are as follows:
 //Add link to camera stuff
 
 ## Writing the installer to the SD card
-### Obtaining installer files on Windows and Mac
-Installer archive is around **120MB** in bzip format 
+### Obtaining image file on Windows and Mac an Linux
+The image archive is around **180MB** in zip format, **170MB** in bzip2 and **120MB** in xz
+
+**`Windows`:**
+
+Go to [our latest release page](https://github.com/daytonpid/FireHawk/releases/latest) and download the .zip file.
+
+**`Mac`:**
 
 Go to [our latest release page](https://github.com/daytonpid/FireHawk/releases/latest) and download the .bz2 file.
 
-Format your SD card as **FAT32** (MS-DOS on _Mac OS X_) and extract the installer files in.
+**`Linux`:** 
 
-_**Note:** If you get an error saying it can't mount /dev/mmcblk0p1 on /boot then the most likely cause is that you're using exFAT instead of FAT32._
+Go to [our latest release page](https://github.com/daytonpid/FireHawk/releases/latest) and download the .xz file.
 
-Try formatting the SD card with this tool: https://www.sdcard.org/downloads/formatter_4/
+### How to flash your SD card on Windows
 
-Extract the .img file from the archive with `bunzip2 firehawk-<latest-version-number>.img.bz2`.  
-Find the _/dev/diskX_ device you want to write to using `diskutil list`. It will probably be 1 or 2.  
+1. Extract the corresponding image archive as stated above to a familiar directory.
 
-To flash your SD card on Mac:
+2. Insert the SD card into your SD card reader and check which drive letter was assigned. You can easily see the drive letter, such as G:, by looking in the left column of Windows Explorer. You can use the SD card slot if you have one, or a cheap SD adapter in a USB port.
 
-    diskutil unmountDisk /dev/diskX
-    sudo dd bs=1m if=/path/to/firehawk-<latest-version-number>.img of=/dev/rdiskX
-    diskutil eject /dev/diskX
+3. Download the Win32DiskImager utility from the [Sourceforge Project page][4] as a zip file; you can run this from a USB drive.
+
+4. Extract the executable from the zip file and run the `Win32DiskImager` utility; you may need to run this as administrator. Right-click on the file, and select Run as administrator.
+
+5. Locate the image file that you extracted earlier and select it.
+
+6. Select the drive letter of the SD card in the device box. Be careful to select the correct drive; if you get the wrong one you can destroy the data on your computer's hard disk! If you are using an SD card slot in your computer and can't see the drive in the Win32DiskImager window, try using an external SD adapter.
+
+7. Click `Write` and wait for the write to complete.
+
+8. Exit the imager and eject the SD card.
+
+### How to flash your SD card on Mac OS X
+
+1. Extract the corresponding image archive as stated above to a familiar directory.
+
+2. Connect a SD card reader with the SD card inside.
+
+3. Open a terminal and enter: `diskutil list`.
+
+4. Identify the disk (not partition) of your SD card _e.g. `disk3`, not `disk3s1`._
+
+5. Format your SD card as FAT32: `sudo diskutil eraseDisk FAT32 FIREHAWK MBRFormat /dev/disk<disk# from diskutil>`
+
+6. Unmount your SD card by using the disk identifier, to prepare for copying data to it: `diskutil unmountDisk /dev/disk<disk# from diskutil>`
+
+7. Copy the data to your SD card: `sudo dd bs=1m if=/path/to/firehawk-<latest-version-number>.img of=/dev/rdisk<disk# from diskutil>` You can check the status of the write by pressing `CTRL+T`
+
+8. Eject your SD card: `diskutil eject /dev/disk<disk# from diskutil>`
 
 _**Note:** the **r** in the of=/dev/rdiskX part on the dd line which should speed up writing the image considerably._
 
-### SD card image for Linux
-Prebuilt image is around **117MB** xz compressed and **350MB** uncompressed. It contains the same files as the .zip but is more convenient for Linux users.
 
-Go to [our latest release page](https://github.com/daytonpid/FireHawk/releases/latest) and download the .img.xz file.
+### How to flash your SD card on Linux
 
-To flash your SD card on Linux:
+1. Connect a SD card reader with the SD card inside.
 
-    xzcat /path/to/firehawk-ua-netinst-<latest-version-number>.img.xz > /dev/sdX
+2. Open a terminal and enter: `sudo fdisk -l`.
 
-Replace _/dev/sdX_ with the real path to your SD card.
+3. Identify the disk (not partition) of your SD card _e.g. `sdb`, not `sdb1`._
+
+4. Unmount your SD card by using the disk identifier, to prepare for copying data to it: `sudo umount /dev/sd<disk letter and number from fdisk eg. sdb1>`
+
+5. Copy the data to your SD card: `xzcat /path/to/firehawk-<latest-version-number>.img.xz > /dev/sd<disk letter from fdisk>`
+
+6. You can now eject you SD card by just removing it from the reader
+
+## After flashing
 
 In normal circumstances, you can just power on your Pi and cross your fingers. For indication purposes, your Pi will indicate the install has either succeeded or failed by controlling the on board PWR and ACT LED's. When the entire install process has finished successfully both the PWR and ACT LED's will flash in a strobe pattern. If an error has occurred, the PWR LED will stay solid. If the install has been completed successfully you should be able to access the nodejs web server on your favorite browser by clicking this link [firepick:8080](firepick:8080) . If you think a error has occurred, please continue to [Troubleshooting](https://github.com/daytonpid/FireHawk/wiki#troubleshooting) below.
 
 _**Note:** If your Pi has indicated install completion and you can't access the nodejs server, this could be why:_
 
 Your Pi is not using your router as the default DNS, resulting in your computer not being able to recognize the hostname of the Pi. Please try using `your-pi's-ip:8080`.
-
-## After Install
 
 The default username is **firehawk** and the password is **firepick**.
 
