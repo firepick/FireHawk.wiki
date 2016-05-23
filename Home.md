@@ -135,13 +135,15 @@ _**Note:** the **r** in the of=/dev/rdiskX part on the dd line which should spee
 
 2. Open a terminal and enter: `sudo fdisk -l`.
 
-3. Identify the disk (not partition) of your SD card _e.g. `sdb`, not `sdb1`._
+3. Identify the disk name of your SD card _e.g. `sdb`._
 
-4. Unmount your SD card by using the disk identifier, to prepare for copying data to it: `sudo umount /dev/sd<disk letter and number from fdisk eg. sdb1>`
+4. Unmount your SD card by using the disk identifier, to prepare for copying data to it: `sudo umount /dev/sd<disk letter from fdisk eg. sdb>`
 
 5. Copy the data to your SD card: `xzcat /path/to/firehawk-<latest-version-number>.img.xz > /dev/sd<disk letter from fdisk>`
 
-6. You can now eject you SD card by just removing it from the reader
+6. Sync the written data: `sync`
+
+7. You can now eject you SD card by just removing it from the reader
 
 ## After flashing
 
