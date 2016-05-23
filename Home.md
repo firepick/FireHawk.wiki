@@ -34,8 +34,6 @@
 
 ## Intro ( WIKI IS A WIP )
 
-The minimal optimized OS and Yocto meta for FirePick systems utilizing Raspberry Pi Models 2 and 3
-
 This project provides [FirePick](http://www.firepick.org/) users and developers the possibility to install a minimal optimized operating system on their Raspberry Pi. The project also encompasses a Yocto firehawk-meta which provides users with the ability to fully customize their FireHawk OS, see the [Yocto Getting Started Guide](http://www.yoctoproject.org/docs/2.0/yocto-project-qs/yocto-project-qs.html)
 
 The Following FirePick specific packages installed in the image by default are:
@@ -82,15 +80,15 @@ The image archive is around **180MB** in zip format, **170MB** in bzip2 and **12
 
 **`Windows`:**
 
-Go to [our release page and click on the latest release](https://github.com/daytonpid/FireHawk/releases) , download the .zip file.
+Go to [our latest releases](https://github.com/daytonpid/FireHawk/releases/latest) , download the .zip file.
 
 **`Mac`:**
 
-Go to [our release page and click on the latest release](https://github.com/daytonpid/FireHawk/releases) , download the .bz2 file.
+Go to [our latest releases](https://github.com/daytonpid/FireHawk/releases/latest) , download the .bz2 file.
 
 **`Linux`:** 
 
-Go to [our release page and click on the latest release](https://github.com/daytonpid/FireHawk/releases) , download the .xz file.
+Go to [our latest releases](https://github.com/daytonpid/FireHawk/releases/latest) , download the .xz file.
 
 ### How to flash your SD card on Windows
 
