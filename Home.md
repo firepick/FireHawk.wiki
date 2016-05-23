@@ -29,6 +29,8 @@ External packages installed in the image are as follows:
  - Boots in less than 15 seconds
  - Automatically resizes SD card on first boot
  - Can fit on a 1GB SD card
+ - Kernel 4.4.8 /w device tree
+ - Multicore I/O scheduler as well as a vast amount of kernel optimizations
  - Install includes NTP to keep time
  - Many locations including /tmp are mounted as tmpfs to improve speed
  - No clutter and bloatware included, you only get the bare essential packages
@@ -133,6 +135,11 @@ Some things you should change once you have a secure shell:
 > Set new password: `passwd`
 
 ## Troubleshooting
+
+Known Issues:
+
+- firenodejs startup may be buggy
+- There is still alot of work to do with the bitbake builder for yocto, so don't try using this meta yet.
 
 **FireHawk is still in beta, so bugs are to be expected.**
 **Please open an issue if you find any bugs, thank you.**
