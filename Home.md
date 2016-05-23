@@ -98,7 +98,7 @@ Go to [our release page and click on the latest release](https://github.com/dayt
 
 2. Insert the SD card into your SD card reader and check which drive letter was assigned. You can easily see the drive letter, such as G:, by looking in the left column of Windows Explorer. You can use the SD card slot if you have one, or a cheap SD adapter in a USB port.
 
-3. Download the Win32DiskImager utility from the [Sourceforge Project page][4] as a zip file; you can run this from a USB drive.
+3. Download the Win32DiskImager utility from the [Sourceforge Project page](https://sourceforge.net/projects/win32diskimager/) as a zip file; you can run this from a USB drive.
 
 4. Extract the executable from the zip file and run the `Win32DiskImager` utility; you may need to run this as administrator. Right-click on the file, and select Run as administrator.
 
