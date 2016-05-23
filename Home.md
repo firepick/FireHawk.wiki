@@ -3,7 +3,7 @@
 
 The minimal optimized OS and Yocto meta for FirePick systems utilizing Raspberry Pi Models 2 and 3
 
-This project provides [FirePick][1] users and developers the possibility to install a minimal optimized operating system on their Raspberry Pi. The project also encompasses a Yocto [firehawk-meta][2] which provides users with the ability to fully customize their FireHawk OS, see the [Yocto Getting Started Guide][3]
+This project provides [FirePick](http://www.firepick.org/) users and developers the possibility to install a minimal optimized operating system on their Raspberry Pi. The project also encompasses a Yocto firehawk-meta which provides users with the ability to fully customize their FireHawk OS, see the [Yocto Getting Started Guide](http://www.yoctoproject.org/docs/2.0/yocto-project-qs/yocto-project-qs.html)
 
 The Following FirePick specific packages installed in the image by default are:
 
@@ -17,15 +17,16 @@ External packages installed in the image are as follows:
 ## Features
  
  - Boots in less than 15 seconds
- - Can fit on a 2GB SD card
+ - Automatically resizes SD card on first boot
+ - Can fit on a 1GB SD card
  - Install includes NTP to keep time
  - Many locations including /tmp are mounted as tmpfs to improve speed
  - No clutter and bloatware included, you only get the bare essential packages
- - 40 MB total RAM usage
+ - 40 MB total RAM usage with the webserver running
  - Native WiFi support for usb dongles or the RPi 3 integrated WiFi
 
 ### To be added
- - NEON + VFP4 Optimized OpenCV
+ - NEON + VFP4 + Intel TBB Optimized OpenCV
  - include fake-hwclock to save time on shutdown and bootup
  - Option to install root to USB drive instead of a SD Card
  - RPi Zero support
@@ -33,30 +34,28 @@ External packages installed in the image are as follows:
 
 ## Requirements
  - A Raspberry Pi Model 2B or 3
- - SD card of at least 2GB
+ - SD card of at least 1GB
  - A working Ethernet connection
  - A Raspberry Pi CSI Camera
  - `Optional:` FireStep compatible motion control board needed to interface machine with steppers
 
  _**Note:** The Raspberry Pi CSI Camera is needed for firenodejs to run properly. It is recommended that you install it on your Pi before starting the install process._
 
-//Add link to camera stuff
-
-## Writing the installer to the SD card
+## Writing the image to the SD card
 ### Obtaining image file on Windows and Mac an Linux
 The image archive is around **180MB** in zip format, **170MB** in bzip2 and **120MB** in xz
 
 **`Windows`:**
 
-Go to [our latest release page](https://github.com/daytonpid/FireHawk/releases/latest) and download the .zip file.
+Go to [our release page and click on the latest release](https://github.com/daytonpid/FireHawk/releases) , download the .zip file.
 
 **`Mac`:**
 
-Go to [our latest release page](https://github.com/daytonpid/FireHawk/releases/latest) and download the .bz2 file.
+Go to [our release page and click on the latest release](https://github.com/daytonpid/FireHawk/releases) , download the .bz2 file.
 
 **`Linux`:** 
 
-Go to [our latest release page](https://github.com/daytonpid/FireHawk/releases/latest) and download the .xz file.
+Go to [our release page and click on the latest release](https://github.com/daytonpid/FireHawk/releases) , download the .xz file.
 
 ### How to flash your SD card on Windows
 
@@ -113,21 +112,15 @@ _**Note:** the **r** in the of=/dev/rdiskX part on the dd line which should spee
 
 ## After flashing
 
-In normal circumstances, you can just power on your Pi and cross your fingers. For indication purposes, your Pi will indicate the install has either succeeded or failed by controlling the on board PWR and ACT LED's. When the entire install process has finished successfully both the PWR and ACT LED's will flash in a strobe pattern. If an error has occurred, the PWR LED will stay solid. If the install has been completed successfully you should be able to access the nodejs web server on your favorite browser by clicking this link [firepick:8080](firepick:8080) . If you think a error has occurred, please continue to [Troubleshooting](https://github.com/daytonpid/FireHawk/wiki#troubleshooting) below.
+In normal circumstances, you can just insert the SD card into your RPi and power it on, maybe cross your fingers too. If the flash was successfull you should be able to access the firenodejs web server on your favorite browser by navigating to `<your-rpi's-ip>:8080` . If you think a error has occurred, please continue to [Troubleshooting](https://github.com/daytonpid/FireHawk/wiki#troubleshooting) below.
 
-_**Note:** If your Pi has indicated install completion and you can't access the nodejs server, this could be why:_
+It is now recommended that you SSH into your new fan-dangled with PuTTY on Winblows or by typing `ssh firehawk@<your-rpi's-ip>` into a terminal on OS X and other *nix platforms.
 
-Your Pi is not using your router as the default DNS, resulting in your computer not being able to recognize the hostname of the Pi. Please try using `your-pi's-ip:8080`.
+**The default username is `firehawk` and the password is `firepick`.**
 
-The default username is **firehawk** and the password is **firepick**.
+Some things you should change once you have a secure shell: 
 
 > Set new password: `passwd`
-
-> Configure your default locale if needed: `dpkg-reconfigure locales`
-
-> Configure your timezone: `dpkg-reconfigure tzdata`
-
-The latest kernel and firmware packages are now automatically installed during the unattended installation process. If you need a kernel module that isn't loaded by default, you will still have to configure that manually in either the installed system or installer-config.
 
 ## Troubleshooting
 
@@ -135,6 +128,6 @@ The latest kernel and firmware packages are now automatically installed during t
 **Please open an issue if you find any bugs, thank you.**
 
 ## Disclaimer
-I and any other human will take no responsibility for ANY data loss. You will be reflashing your SD card anyway so it should be very clear to you what you are doing and will lose all your data on the card. Same goes for reinstallation.
+I and any other human will take no responsibility for ANY data loss. You will be reflashing your SD card anyway so it should be very clear to you what you are doing and will lose all your data on the card.
 
 See LICENSE for license information.
