@@ -149,7 +149,7 @@ _**Note:** the **r** in the of=/dev/rdiskX part on the dd line which should spee
 
 In normal circumstances, you can just insert the SD card into your RPi and power it on, maybe cross your fingers too. If the flash was successfull you should be able to access the firenodejs web server on your favorite browser by navigating to `<your-rpi's-ip>:8080` . If you think a error has occurred, please continue to [Troubleshooting](https://github.com/daytonpid/FireHawk/wiki#troubleshooting) below.
 
-It is now recommended that you SSH into your new fan-dangled with PuTTY on Winblows or by typing `ssh firehawk@<your-rpi's-ip>` into a terminal on OS X and other *nix platforms.
+It is now recommended that you SSH into your new FirePicked Pi with PuTTY on Winblows or by typing `ssh firehawk@<your-rpi's-ip>` into a terminal on OS X and other *nix platforms.
 
 **The default username is `firehawk` and the password is `firepick`.**
 
